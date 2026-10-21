@@ -1,5 +1,16 @@
 # Changelog — maispqosd
 
+## [1.4.1] — 2026-10-20
+
+### Fixed
+- "Help translate" language dropdown listed Botswana's languages (Setswana, Shona, Kalanga,
+  Kgalagadi…) instead of Malawi's, so suggestions were filed under the wrong language codes.
+  It now lists Chichewa, Chitumbuka, Chiyao, Chilomwe, Chisena, Chitonga, Chingoni, Chilambya and
+  Chinyakyusa — the same languages as the chip row. The panel's fallback language is now the
+  dropdown's first option instead of a hardcoded Shona (`sn`).
+- Header said the Lite version "includes an SMS rating option", but Malawi has no SMS number yet
+  (the Lite page hides the SMS button) — it now says "a simple email rating option".
+
 ## [1.4.0] — 2026-10-07
 
 ### Changed

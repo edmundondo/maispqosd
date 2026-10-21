@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="app-version" content="1.4.0">
+<meta name="app-version" content="1.4.1">
 <title>Malawi ISP Tracker</title>
 <meta name="description" content="Independent, crowdsourced quality ratings, outage reports and speed tests for MACRA-licensed internet providers in Malawi. A Matokipedo project, not affiliated with MACRA or any provider.">
 <style>
@@ -436,7 +436,7 @@
     <h1>Malawi ISP Tracker</h1>
     <div class="sub">4 tracked providers · mobile &amp; fixed/fibre internet access · provider figures from company annual reports, MACRA licensing records and press reporting (2025-2026)</div>
     <div><span class="privacy-note">📍 Your GPS location is only used in your browser to work out the nearest tracked city — raw coordinates are never sent anywhere. Only the city name, star rating and comment are shared.</span></div>
-    <div><span class="privacy-note">📱 On an older phone, a dot-matrix screen, or a slow connection? <a href="lite.html" style="color:inherit;">Try the no-script Lite version</a> — tiny download, works without JavaScript, includes an SMS rating option.</span></div>
+    <div><span class="privacy-note">📱 On an older phone, a dot-matrix screen, or a slow connection? <a href="lite.html" style="color:inherit;">Try the no-script Lite version</a> — tiny download, works without JavaScript, includes a simple email rating option.</span></div>
     <div><span class="backend-banner mode-connecting" id="backendBanner">⏳ Connecting to shared backend…</span></div>
     <div id="iodaBadge"></div>
     <div class="status-legend" id="statusLegend">
@@ -484,14 +484,15 @@
     </div>
     <div class="translate-form">
       <select id="suggestLang" class="city-select">
-        <option value="tn">Setswana</option>
-        <option value="sn">Shona</option>
-        <option value="nd">Ndebele</option>
-        <option value="kck">Kalanga</option>
-        <option value="kgl">Kgalagadi</option>
-        <option value="mbu">Mbukushu</option>
-        <option value="tshw">Tshwa</option>
-        <option value="xoo">!Xóõ</option>
+        <option value="ny">Chichewa</option>
+        <option value="tum">Chitumbuka</option>
+        <option value="yao">Chiyao</option>
+        <option value="lom">Chilomwe</option>
+        <option value="sen">Chisena</option>
+        <option value="ton">Chitonga</option>
+        <option value="ngo">Chingoni</option>
+        <option value="lam">Chilambya</option>
+        <option value="nyk">Chinyakyusa</option>
       </select>
       <select id="suggestKey" class="city-select"></select>
       <div id="suggestCurrent" class="sync-note" style="grid-column:1 / -1;"></div>
@@ -619,7 +620,7 @@
     </div>
     <div style="font-size:11px;color:var(--muted);margin-top:6px;">Independent project — not affiliated with or endorsed by MACRA or any provider listed.</div>
     <span class="reset-link" id="resetQos">refresh / reset local data</span>
-    <div style="font-size:11px;color:var(--muted);margin-top:6px;">v1.4.0 &middot; <a href="CHANGELOG.md" style="color:inherit;">changelog</a></div>
+    <div style="font-size:11px;color:var(--muted);margin-top:6px;">v1.4.1 &middot; <a href="CHANGELOG.md" style="color:inherit;">changelog</a></div>
   </footer>
 </div>
 
@@ -2964,7 +2965,7 @@ function renderTranslatePanel(){
   if(keySelect.options.length === 0){
     keySelect.innerHTML = TRANSLATABLE_KEYS.map(k=>`<option value="${k}">${k} — "${I18N.en[k]}"</option>`).join("");
   }
-  const langSel = document.getElementById("suggestLang").value || "sn";
+  const langSel = document.getElementById("suggestLang").value || (document.getElementById("suggestLang").options[0]||{}).value;
   const keySel = keySelect.value || TRANSLATABLE_KEYS[0];
   const currentBase = (I18N[langSel]||{})[keySel];
   const currentOverride = (translationOverrides[langSel]||{})[keySel];
