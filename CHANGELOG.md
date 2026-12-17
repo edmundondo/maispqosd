@@ -1,5 +1,10 @@
 # Changelog — maispqosd
 
+## [1.4.2] — 2026-12-17
+
+### Changed
+- Brand footer switched to the Matokipedo footer v1 used on every Ed site: dark bar, rounded logo, grey "Live infrastructure monitoring by" with **Matokipedo** in bold gold. Lite pages carry the same footer.
+
 ## [1.4.1] — 2026-10-20
 
 ### Fixed
